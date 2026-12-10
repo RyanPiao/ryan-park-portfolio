@@ -1,69 +1,113 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+const EMAIL = "ryan.park@example.com";
+const GITHUB = "github.com/ryanpark-demo";
+const LINKEDIN = "linkedin.com/in/ryanpark-demo";
+const REPO = "github.com/ryanpark-demo/boston-rents";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
+    <main className="page">
+      <header className="hero">
+        <p className="eyebrow">Economics · Data Science</p>
+        <h1>Ryan Park</h1>
+        <p className="lede">
+          B.S. Economics student at Northeastern University, minor in Data
+          Science.
+        </p>
+        <nav className="links" aria-label="Contact">
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <a href={`https://${LINKEDIN}`}>LinkedIn</a>
+          <a href={`https://${GITHUB}`}>GitHub</a>
+        </nav>
+      </header>
+
+      <section>
+        <h2>Featured project</h2>
+        <article className="card">
+          <div className="card-head">
+            <h3>What Drives Boston Rents?</h3>
+            <span className="date">Fall 2026</span>
+          </div>
+          <p className="sub">Predicting Monthly Rent from Listing Data</p>
+
+          <div className="stats">
+            <div className="stat">
+              <span className="num">$312.48</span>
+              <span className="label">Random forest test RMSE, per month</span>
+            </div>
+            <div className="stat">
+              <span className="num">$401.17</span>
+              <span className="label">OLS test RMSE, per month</span>
+            </div>
+          </div>
+
+          <ul>
+            <li>
+              Cleaned 8,412 Boston rental listings in pandas and built features
+              for size, distance to the T and neighborhood.
+            </li>
+            <li>
+              Compared OLS, LASSO and a random forest with 5-fold
+              cross-validation; the random forest had the lowest test RMSE.
+            </li>
+            <li>
+              Found that distance to the nearest T stop mattered more than the
+              number of bedrooms.
+            </li>
+          </ul>
+          <a className="button" href={`https://${REPO}`}>
+            View the code on GitHub →
+          </a>
+        </article>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <div className="row">
+          <div className="card-head">
+            <h3>Research Assistant, Department of Economics</h3>
+            <span className="date">Jan 2026 – present</span>
+          </div>
           <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+            Cleaned and merged survey data in Python for a faculty project on
+            housing costs.
           </p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="row">
+          <div className="card-head">
+            <h3>Barista, Example Coffee Co.</h3>
+            <span className="date">2024 – 2025</span>
+          </div>
+          <p>Trained four new staff members and handled weekend opening shifts.</p>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div className="row">
+          <div className="card-head">
+            <h3>B.S. in Economics, minor in Data Science</h3>
+            <span className="date">Expected May 2028</span>
+          </div>
+          <p>Northeastern University, Boston, MA</p>
+          <p className="muted">
+            Coursework: Statistical and Machine Learning for Economics,
+            Econometrics, Intermediate Microeconomics
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <ul className="chips">
+          <li>Python (pandas, scikit-learn, statsmodels, matplotlib)</li>
+          <li>SQL</li>
+          <li>Git and GitHub</li>
+          <li>Jupyter</li>
+          <li>Excel</li>
+        </ul>
+      </section>
+
+      <footer>Ryan Park</footer>
+    </main>
   );
 }
